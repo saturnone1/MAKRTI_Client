@@ -1,0 +1,4 @@
+*
+!docker/
+!docker/rocky9/
+!docker/rocky9/Dockerfile

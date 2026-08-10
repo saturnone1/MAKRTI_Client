@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<makrti_client>
+  <transport>External</transport>
+  <hla_standard>IEEE1516-2000</hla_standard>
+  <federation_name>SimulationFederation</federation_name>
+  <federate_name>MAKRTIClientLocal</federate_name>
+  <federate_type>MAKRTIClient</federate_type>
+  <fdd_path>../definitions/fom/Simulation.xml</fdd_path>
+  <bindings_path>../definitions/bindings/client-bindings.xml</bindings_path>
+  <rid_path>rid/rid.mtl</rid_path>
+  <callback_mode>Evoked</callback_mode>
+  <log_level>Info</log_level>
+</makrti_client>

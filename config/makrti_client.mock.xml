@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<makrti_client>
+  <transport>Mock</transport>
+  <hla_standard>IEEE1516-2000</hla_standard>
+  <federation_name>MAKRTIClientTest</federation_name>
+  <federate_name>MockFederate</federate_name>
+  <federate_type>MAKRTIClient</federate_type>
+  <fdd_path>../definitions/fom/Simulation.xml</fdd_path>
+  <bindings_path>../definitions/bindings/client-bindings.xml</bindings_path>
+  <callback_mode>Evoked</callback_mode>
+  <log_level>Info</log_level>
+</makrti_client>

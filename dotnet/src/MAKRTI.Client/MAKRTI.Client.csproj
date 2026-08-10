@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MAKRTI.Client</AssemblyName>
+    <RootNamespace>MakRti</RootNamespace>
+    <PackageId>MAKRTI.Client</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>saturnone1</Authors>
+    <Description>Managed C# client API for MAKRTI Client with Windows x64 and Rocky Linux 9 native runtimes.</Description>
+    <PackageTags>HLA;IEEE1516;MAKRTI;distributed-simulation</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/saturnone1/MAKRTI_Client</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../README.md" Pack="true" PackagePath="/" />
+    <None Include="$(NativeAssetsRoot)/win-x64/makrti_c.dll"
+          Pack="true" PackagePath="runtimes/win-x64/native/"
+          Condition="Exists('$(NativeAssetsRoot)/win-x64/makrti_c.dll')" />
+    <None Include="$(NativeAssetsRoot)/linux-x64/libmakrti_c.so"
+          Pack="true" PackagePath="runtimes/linux-x64/native/"
+          Condition="Exists('$(NativeAssetsRoot)/linux-x64/libmakrti_c.so')" />
+  </ItemGroup>
+</Project>

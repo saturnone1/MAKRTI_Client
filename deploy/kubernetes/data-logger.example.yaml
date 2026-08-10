@@ -1,0 +1,51 @@
+# Template only: replace every example value using the purchased MAK Data Logger manual.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mak-data-logger-recordings
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mak-data-logger
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mak-data-logger
+  template:
+    metadata:
+      labels:
+        app: mak-data-logger
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: logger
+          image: private-registry.example/mak-data-logger:5.11.1
+          imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: recordings
+              mountPath: /recordings
+            - name: configuration
+              mountPath: /etc/mak-data-logger
+              readOnly: true
+            - name: license
+              mountPath: /run/secrets/mak
+              readOnly: true
+      volumes:
+        - name: recordings
+          persistentVolumeClaim:
+            claimName: mak-data-logger-recordings
+        - name: configuration
+          configMap:
+            name: mak-data-logger-config
+        - name: license
+          secret:
+            secretName: mak-license

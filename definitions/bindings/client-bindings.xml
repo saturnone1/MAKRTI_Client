@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bindings standard="IEEE1516-2000" namespace="makrti::generated">
+  <object name="HLAobjectRoot.Aircraft"
+          cpp_type="Aircraft"
+          direction="PublishSubscribe" />
+  <interaction name="HLAinteractionRoot.WeaponFire"
+               cpp_type="WeaponFire"
+               direction="PublishSubscribe" />
+</bindings>
