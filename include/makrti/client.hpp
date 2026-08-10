@@ -7,13 +7,14 @@
 
 #include <makrti/binding.hpp>
 #include <makrti/configuration.hpp>
+#include <makrti/export.hpp>
 #include <makrti/object.hpp>
 #include <makrti/subscription.hpp>
 #include <makrti/transport.hpp>
 
 namespace makrti {
 
-class Client final {
+class MAKRTI_API Client final {
 public:
     Client(Configuration configuration, std::shared_ptr<ITransport> transport);
     ~Client();

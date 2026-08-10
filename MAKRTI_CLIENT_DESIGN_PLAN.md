@@ -5,8 +5,8 @@
 - RTI 제품: MAK RTI 4.6.1
 - HLA 표준: IEEE 1516-2000
 - C++ API: SISO Dynamic Link Compatible(DLC) API
-- 1차 구현 언어: C++17
-- 1차 플랫폼: Windows x64
+- 구현 언어: C++17 core/C ABI, C# P/Invoke SDK
+- 플랫폼: Windows x64, Rocky Linux 9 x64
 - 기본 실행 방식: RTI Executive(`rtiexec`) 사용
 - 메시지 계약: IEEE 1516-2000 FDD XML
 - 운영 transport: MAK RTI 4.6.1 직접 연동(설치 SDK 확인 후 별도 adapter로 구현)
@@ -33,7 +33,7 @@ MAKRTI_Client/
 ├─ README.md
 ├─ CMakeLists.txt
 ├─ CMakePresets.json
-├─ build.ps1
+├─ build.ps1 / build.sh
 │
 ├─ definitions/
 │  ├─ fom/
@@ -60,12 +60,15 @@ MAKRTI_Client/
 │  ├─ encoding/
 │  ├─ transport/
 │  │  └─ mock_transport.cpp
+│  └─ c_api/
+├─ dotnet/src/MAKRTI.Client/
 ├─ generated/
 │
 ├─ tools/
 │  ├─ generate-bindings.py
 │  ├─ validate-fom.py
-│  └─ package.ps1
+│  ├─ package.ps1 / package-linux.sh
+│  └─ package-nuget.ps1
 │
 ├─ apps/
 │  └─ makrti-cli/
@@ -283,12 +286,15 @@ send/monitor 명령을 확장한다.
 실제 `rtiexec` 두 federate 통합 시험과 RID/license 오류 시험은 MAK adapter 단계에서
 추가한다.
 
-### 단계 8: 패키징과 선택적 컨테이너 — core 완료
+### 단계 8: 패키징과 컨테이너 검증 — 구현 완료
 
-- Windows CMake 소비자 패키지
+- Windows x64 static/shared/C ABI CMake 소비자 패키지
+- Rocky Linux 9 x64 static/shared/C ABI 패키지
+- `net8.0`/`net10.0` C# SDK와 Windows/Linux runtime NuGet 패키지
+- Windows와 Rocky package-only 소비자 smoke test
 - FDD, bindings, config 및 RID template 포함
 - MAK runtime과 license의 재배포 가능 범위 확인
-- 필요한 경우에만 `vtmak-rtiexec` 패턴을 참고한 컨테이너 추가
+- Rocky Linux 9 재현 빌드용 multi-stage Docker image
 
 ## 9. 1차 범위에서 제외
 
@@ -301,7 +307,6 @@ send/monitor 명령을 확장한다.
 - asynchronous callback
 - RTIspy plug-in
 - WAN Forwarder 자동 구성
-- Linux 배포
 - HLA Evolved 지원
 
 ## 10. MAK 제품과의 관계

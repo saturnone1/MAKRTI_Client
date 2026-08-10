@@ -1,4 +1,4 @@
-name: Windows build
+name: Cross-platform build
 
 on:
   push:
@@ -9,16 +9,97 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  windows:
+    name: Windows x64 C++ and C#
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
       - name: Validate and generate
         shell: pwsh
         run: ./build.ps1 -Generate
-      - name: Configure, build and test
+      - name: Build, test and package
         shell: pwsh
-        run: ./build.ps1 -Configuration Release -Test
+        run: ./build.ps1 -Configuration Release -Test -Package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: makrti-client-windows-x64
+          if-no-files-found: error
+          path: |
+            build/windows/Release/makrti_c.dll
+            artifacts/makrti-client-Release.zip
+
+  rocky9:
+    name: Rocky Linux 9 x64 C++ and C#
+    runs-on: ubuntu-latest
+    container: rockylinux:9
+    steps:
+      - name: Install build prerequisites
+        run: dnf -y install cmake gcc gcc-c++ git make python3 tar gzip findutils libicu openssl-libs zlib
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build, test and package
+        run: bash ./build.sh --doctor --generate --clean --configuration Release --test --package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: makrti-client-rocky9-x64
+          if-no-files-found: error
+          path: |
+            build/linux/libmakrti_c.so
+            artifacts/makrti-client-rocky9-x64.tar.gz
+
+  nuget:
+    name: NuGet package and Windows consumer
+    needs: [windows, rocky9]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v8
+        with:
+          name: makrti-client-windows-x64
+          path: artifacts/download/windows
+      - uses: actions/download-artifact@v8
+        with:
+          name: makrti-client-rocky9-x64
+          path: artifacts/download/rocky9
+      - name: Pack and verify Windows consumer
+        shell: pwsh
+        run: >-
+          ./tools/package-nuget.ps1
+          -WindowsNativePath artifacts/download/windows/build/windows/Release/makrti_c.dll
+          -LinuxNativePath artifacts/download/rocky9/build/linux/libmakrti_c.so
+          -SkipLinuxConsumer
+      - uses: actions/upload-artifact@v7
+        with:
+          name: makrti-client-nuget
+          if-no-files-found: error
+          path: artifacts/nuget/*.nupkg
+
+  nuget-rocky9:
+    name: NuGet Rocky Linux 9 consumer
+    needs: nuget
+    runs-on: ubuntu-latest
+    container: rockylinux:9
+    steps:
+      - name: Install runtime prerequisites
+        run: dnf -y install cmake git tar gzip libicu openssl-libs zlib
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/download-artifact@v8
+        with:
+          name: makrti-client-nuget
+          path: artifacts/nuget
+      - name: Run package-only consumer
+        run: bash ./tools/test-nuget.sh "$GITHUB_WORKSPACE/artifacts/nuget"

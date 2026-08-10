@@ -7,6 +7,7 @@
 
 #include <makrti/binding.hpp>
 #include <makrti/configuration.hpp>
+#include <makrti/export.hpp>
 
 namespace makrti {
 
@@ -16,7 +17,7 @@ enum class ObjectEvent { Discovered, Updated, Removed };
 using ObjectCallback = std::function<void(ObjectEvent, ObjectHandle, const std::string&, const RawValues&)>;
 using InteractionCallback = std::function<void(const RawValues&)>;
 
-class ITransport {
+class MAKRTI_API ITransport {
 public:
     virtual ~ITransport() = default;
     virtual void connect(const Configuration& configuration) = 0;
@@ -36,6 +37,6 @@ public:
     virtual void unsubscribe(SubscriptionId id) noexcept = 0;
 };
 
-std::shared_ptr<ITransport> make_mock_transport();
+MAKRTI_API std::shared_ptr<ITransport> make_mock_transport();
 
 } // namespace makrti

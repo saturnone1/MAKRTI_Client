@@ -4,6 +4,8 @@
 #include <optional>
 #include <string>
 
+#include <makrti/export.hpp>
+
 namespace makrti {
 
 enum class TransportKind { Mock, External };
@@ -34,11 +36,11 @@ struct Configuration {
     LogLevel log_level{LogLevel::Info};
 };
 
-Configuration load_configuration(const std::filesystem::path& profile,
-                                 const ClientOptions& options = {});
-void validate_configuration(const Configuration& configuration,
-                            bool require_runtime_files = true);
-std::string to_string(TransportKind value);
-std::string to_string(LogLevel value);
+MAKRTI_API Configuration load_configuration(const std::filesystem::path& profile,
+                                            const ClientOptions& options = {});
+MAKRTI_API void validate_configuration(const Configuration& configuration,
+                                       bool require_runtime_files = true);
+MAKRTI_API std::string to_string(TransportKind value);
+MAKRTI_API std::string to_string(LogLevel value);
 
 } // namespace makrti

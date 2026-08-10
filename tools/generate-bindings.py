@@ -171,13 +171,14 @@ def decode_lines(type_name: str, target: str, indent: str, contract: Contract, d
 def render_bindings_header(contract: Contract) -> str:
     lines = [
         "// Generated from the FDD and client bindings. Do not edit.", "#pragma once", "",
-        "#include <makrti/binding.hpp>", "#include <makrti/generated/messages.hpp>", "",
+        "#include <makrti/binding.hpp>", "#include <makrti/export.hpp>",
+        "#include <makrti/generated/messages.hpp>", "",
         "namespace makrti {", "",
     ]
     for binding in contract.bindings:
         enum_value = "Object" if binding.kind == "object" else "Interaction"
         lines += [
-            f"template <> struct Binding<generated::{binding.cpp_type}> {{",
+            f"template <> struct MAKRTI_API Binding<generated::{binding.cpp_type}> {{",
             f"    static constexpr MessageKind kind = MessageKind::{enum_value};",
             f"    static constexpr const char* name = \"{binding.name}\";",
             f"    static RawValues encode(const generated::{binding.cpp_type}& value);",

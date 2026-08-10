@@ -12,3 +12,5 @@ license.dat
 rid.mtl
 __pycache__/
 *.pyc
+**/bin/
+**/obj/

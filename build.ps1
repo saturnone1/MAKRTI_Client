@@ -51,6 +51,7 @@ function Invoke-Checked {
 
 $python = Find-Tool 'python'
 $cmake = Find-Tool 'cmake'
+$dotnet = Find-Tool 'dotnet'
 $resolvedMakRti = Resolve-ProductHome $MakRtiHome 'MAKRTI_HOME'
 
 if ($Doctor) {
@@ -63,6 +64,7 @@ if ($Doctor) {
     }
     Add-Check 'Python' ([bool]$python) $(if ($python) { $python } else { 'python was not found' })
     Add-Check 'CMake' ([bool]$cmake) $(if ($cmake) { $cmake } else { 'cmake was not found' })
+    Add-Check '.NET SDK' ([bool]$dotnet) $(if ($dotnet) { $dotnet } else { '.NET SDK was not found' })
     $vswhere = 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe'
     $visualStudio = if (Test-Path -LiteralPath $vswhere) {
         & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -139,6 +141,18 @@ if ($Test) {
     if (-not (Test-Path -LiteralPath $ctest)) { $ctest = Find-Tool 'ctest' }
     if (-not $ctest) { throw 'ctest was not found.' }
     Invoke-Checked $ctest @('--test-dir', $buildDirectory, '-C', $Configuration, '--output-on-failure')
+    if (-not $dotnet) { throw '.NET SDK is required for the managed P/Invoke test.' }
+    $nativeDirectory = Join-Path $buildDirectory $Configuration
+    $oldPath = $env:PATH
+    try {
+        $env:PATH = "$nativeDirectory;$oldPath"
+        Invoke-Checked $dotnet @(
+            'run', '--project', (Join-Path $repoRoot 'tests\dotnet\MAKRTI.Client.Tests.csproj'),
+            '--configuration', $Configuration, '--framework', 'net10.0', '--',
+            (Join-Path $repoRoot 'config\makrti_client.mock.xml'))
+    } finally {
+        $env:PATH = $oldPath
+    }
 }
 if ($Package) {
     $packageScript = Join-Path $repoRoot 'tools\package.ps1'

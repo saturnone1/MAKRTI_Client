@@ -6,10 +6,11 @@
 #include <vector>
 
 #include <makrti/binding.hpp>
+#include <makrti/export.hpp>
 
 namespace makrti::encoding {
 
-class Encoder final {
+class MAKRTI_API Encoder final {
 public:
     void write_i16_be(std::int16_t value);
     void write_i16_le(std::int16_t value);
@@ -36,7 +37,7 @@ private:
     Bytes bytes_;
 };
 
-class Decoder final {
+class MAKRTI_API Decoder final {
 public:
     explicit Decoder(const Bytes& bytes) : bytes_(bytes) {}
     Decoder(Bytes&&) = delete;
