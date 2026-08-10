@@ -1,0 +1,14 @@
+/artifacts/
+/build/
+/out/
+/.vs/
+/.vscode/
+*.user
+*.suo
+*.log
+*.lgr
+*.lic
+license.dat
+rid.mtl
+__pycache__/
+*.pyc

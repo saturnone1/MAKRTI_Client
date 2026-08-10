@@ -1,0 +1,16 @@
+;; MAK RTI 4.6.1 RID template. Copy this file to rid.mtl outside source
+;; control and verify every setting against the installed MAK RTI 4.6.1
+;; Users Guide before production use.
+
+;; Full compliance and rtiexec mode are the project defaults.
+(setqb RTI_forceFullCompliance 1)
+(setqb RTI_useRtiExec 1)
+(setqb RTI_configureConnectionWithRid 1)
+
+;; Replace these placeholders for the deployment environment.
+;; (setqb RTI_tcpForwarderAddr "rti-forwarder.example.internal")
+;; (setqb RTI_networkInterfaceAddr "192.0.2.10")
+;; (setqb RTI_tcpNetworkInterfaceAddr "192.0.2.10")
+
+;; Keep normal operation concise; increase only while diagnosing.
+(setqb RTI_notifyLevel 2)

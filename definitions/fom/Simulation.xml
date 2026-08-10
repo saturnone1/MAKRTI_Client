@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  IEEE 1516-2000 Federation Object Model used by MAKRTI Client.
+  This file is the contract source of truth. Generated C++ files must not be
+  edited by hand; run `./build.ps1 -Generate` after changing this file.
+-->
+<objectModel>
+  <modelIdentification>
+    <name>MAKRTI Client Simulation FOM</name>
+    <type>FOM</type>
+    <version>0.1.0</version>
+    <modificationDate>2026-08-10</modificationDate>
+    <securityClassification>Unclassified</securityClassification>
+    <purpose>Minimal IEEE 1516-2000 contract for client development and interoperability tests.</purpose>
+    <applicationDomain>Distributed simulation</applicationDomain>
+    <description>Defines one stateful object and one event interaction for the initial implementation.</description>
+  </modelIdentification>
+
+  <objects>
+    <objectClass>
+      <name>HLAobjectRoot</name>
+      <sharing>Neither</sharing>
+      <semantics>IEEE 1516 object root.</semantics>
+      <objectClass>
+        <name>Aircraft</name>
+        <sharing>PublishSubscribe</sharing>
+        <semantics>A stateful simulated aircraft.</semantics>
+        <attribute>
+          <name>EntityId</name>
+          <dataType>HLAinteger32BE</dataType>
+          <updateType>Static</updateType>
+          <updateCondition>On registration or request.</updateCondition>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Application-unique entity identifier.</semantics>
+        </attribute>
+        <attribute>
+          <name>Position</name>
+          <dataType>WorldPosition</dataType>
+          <updateType>Conditional</updateType>
+          <updateCondition>When position changes.</updateCondition>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Cartesian position in metres.</semantics>
+        </attribute>
+        <attribute>
+          <name>Callsign</name>
+          <dataType>HLAASCIIstring</dataType>
+          <updateType>Conditional</updateType>
+          <updateCondition>When callsign changes.</updateCondition>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Human-readable aircraft callsign.</semantics>
+        </attribute>
+        <attribute>
+          <name>Status</name>
+          <dataType>EntityStatus</dataType>
+          <updateType>Conditional</updateType>
+          <updateCondition>When status changes.</updateCondition>
+          <ownership>NoTransfer</ownership>
+          <sharing>PublishSubscribe</sharing>
+          <transportation>HLAreliable</transportation>
+          <order>Receive</order>
+          <semantics>Current operational status.</semantics>
+        </attribute>
+      </objectClass>
+    </objectClass>
+  </objects>
+
+  <interactions>
+    <interactionClass>
+      <name>HLAinteractionRoot</name>
+      <sharing>Neither</sharing>
+      <transportation>HLAreliable</transportation>
+      <order>Receive</order>
+      <semantics>IEEE 1516 interaction root.</semantics>
+      <interactionClass>
+        <name>WeaponFire</name>
+        <sharing>PublishSubscribe</sharing>
+        <transportation>HLAreliable</transportation>
+        <order>Receive</order>
+        <semantics>An instantaneous weapon fire event.</semantics>
+        <parameter>
+          <name>ShooterId</name>
+          <dataType>HLAinteger32BE</dataType>
+          <semantics>Entity identifier of the shooter.</semantics>
+        </parameter>
+        <parameter>
+          <name>TargetId</name>
+          <dataType>HLAinteger32BE</dataType>
+          <semantics>Entity identifier of the target.</semantics>
+        </parameter>
+        <parameter>
+          <name>EventId</name>
+          <dataType>HLAinteger64BE</dataType>
+          <semantics>Unique event identifier.</semantics>
+        </parameter>
+        <parameter>
+          <name>WeaponType</name>
+          <dataType>HLAASCIIstring</dataType>
+          <semantics>Application weapon type name.</semantics>
+        </parameter>
+      </interactionClass>
+    </interactionClass>
+  </interactions>
+
+  <dataTypes>
+    <enumeratedDataTypes>
+      <enumeratedData>
+        <name>EntityStatus</name>
+        <representation>HLAinteger32BE</representation>
+        <semantics>Operational status of a simulated entity.</semantics>
+        <enumerator><name>Unknown</name><values>0</values></enumerator>
+        <enumerator><name>Active</name><values>1</values></enumerator>
+        <enumerator><name>Damaged</name><values>2</values></enumerator>
+        <enumerator><name>Destroyed</name><values>3</values></enumerator>
+      </enumeratedData>
+    </enumeratedDataTypes>
+    <fixedRecordDataTypes>
+      <fixedRecordData>
+        <name>WorldPosition</name>
+        <encoding>HLAfixedRecord</encoding>
+        <semantics>Right-handed Cartesian position in metres.</semantics>
+        <field><name>X</name><dataType>HLAfloat64BE</dataType><semantics>X coordinate.</semantics></field>
+        <field><name>Y</name><dataType>HLAfloat64BE</dataType><semantics>Y coordinate.</semantics></field>
+        <field><name>Z</name><dataType>HLAfloat64BE</dataType><semantics>Z coordinate.</semantics></field>
+      </fixedRecordData>
+    </fixedRecordDataTypes>
+  </dataTypes>
+
+  <transportations>
+    <transportation><name>HLAreliable</name><reliable>Yes</reliable><semantics>Reliable delivery.</semantics></transportation>
+    <transportation><name>HLAbestEffort</name><reliable>No</reliable><semantics>Best-effort delivery.</semantics></transportation>
+  </transportations>
+</objectModel>
