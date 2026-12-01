@@ -103,3 +103,14 @@ jobs:
           path: artifacts/nuget
       - name: Run package-only consumer
         run: bash ./tools/test-nuget.sh "$GITHUB_WORKSPACE/artifacts/nuget"
+
+  ci-gate:
+    name: CI Gate
+    if: ${{ always() }}
+    needs: [windows, rocky9, nuget, nuget-rocky9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all CI jobs to pass
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
