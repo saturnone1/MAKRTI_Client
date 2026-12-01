@@ -47,7 +47,9 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Build, test and package
         shell: /bin/bash --noprofile --norc -eo pipefail {0}
-        run: /bin/bash ./build.sh --doctor --generate --clean --configuration Release --test --package
+        run: |
+          export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${DOTNET_ROOT:-/usr/share/dotnet}:$PATH"
+          /bin/bash ./build.sh --doctor --generate --clean --configuration Release --test --package
       - uses: actions/upload-artifact@v7
         with:
           name: makrti-client-rocky9-x64
@@ -104,7 +106,9 @@ jobs:
           path: artifacts/nuget
       - name: Run package-only consumer
         shell: /bin/bash --noprofile --norc -eo pipefail {0}
-        run: /bin/bash ./tools/test-nuget.sh "$GITHUB_WORKSPACE/artifacts/nuget"
+        run: |
+          export PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${DOTNET_ROOT:-/usr/share/dotnet}:$PATH"
+          /bin/bash ./tools/test-nuget.sh "$GITHUB_WORKSPACE/artifacts/nuget"
 
   ci-gate:
     name: CI Gate
